@@ -30,6 +30,8 @@ notebooks/
   15_trees.ipynb                     decision tree, random forest, LightGBM
   16_ensemble.ipynb                  train/test shift, new features, logistic regression + LightGBM ensemble
   17_more_data.ipynb                 final model: three cut-off dates + listening features
+  18_lda_qda.ipynb                   LDA and QDA (equal priors)
+  19_model4c_post_lasso.ipynb        Model 4c: Lasso selects the features, plain logistic regression refits them
 src/
   churn_features.py                  shared feature code (labels, Model 3 features, notebook 16 and 17 features)
 Potential models/                    submission files (CSVs not on GitHub)
@@ -49,8 +51,9 @@ requirements.txt
    ```
    (unzip it there if it arrives as a zip). The data files are too large for GitHub and are excluded by `.gitignore`.
 3. Run the notebooks in order. Later notebooks read what earlier ones save in `Data/processed/`:
-   05 → 10 → 11 → 12 → 13, then 14–17. Notebook 17 only needs the raw data and
-   `Data/processed/model4a_features.json` (from notebook 11).
+   05 → 10 → 11 → 12 → 13, then 14–19. Notebook 17 only needs the raw data and
+   `Data/processed/model4a_features.json` (from notebook 11); notebooks 18 and 19 need the Model 3 tables
+   (notebook 10) and `model4a_features.json`.
 
 ## Results
 
@@ -60,16 +63,19 @@ unless noted; "fresh" = 10 folds × 5 repeats (`random_state=7`); "grouped" = us
 | Model | Notebook | Cross-validation | Kaggle public |
 |---|---|---|---|
 | Always predict "stays" | 03 | 0.500 | |
-| Model 1: logistic regression, 2 features | 08 | 0.563 | |
-| Model 2: logistic regression, 17 features | 09 | 0.633 | |
-| Model 3: logistic regression, 40 engineered features | 10 | 0.674 | |
-| Model 4a: logistic regression, 8 features (subset selection) | 11 | 0.692 | |
-| Model 4b: logistic regression, Lasso | 12 | 0.680 | |
-| Model 5: Model 4a + tuned cut-off | 13 | 0.694 (fresh 0.689) | |
+| Model 1: logistic regression, 2 features | 08 | 0.563 | 0.529 |
+| Model 2: logistic regression, 17 features | 09 | 0.633 | 0.593 |
+| Model 3: logistic regression, 40 engineered features | 10 | 0.674 | 0.653 |
+| Model 4a: logistic regression, 8 features (subset selection) | 11 | 0.692 | 0.670 |
+| Model 4b: logistic regression, Lasso (32 features) | 12 | 0.680 | 0.657 |
+| Model 5: Model 4a + tuned cut-off | 13 | 0.694 (fresh 0.689) | 0.667 |
+| LDA, 8 features, equal priors | 18 | 0.685 | 0.665 |
+| QDA, 8 features, regularised | 18 | 0.672 | 0.627 |
+| Model 4c: post-Lasso logistic regression, 13 features | 19 | 0.683 (fresh 0.681) | 0.657 |
 | KNN, k = 800, 8 features | 14 | fresh 0.674 | |
 | Decision tree, depth 4 | 15 | fresh 0.667 | |
 | Random forest | 15 | fresh 0.671 | |
-| LightGBM, 40 features | 15 | fresh 0.687 | 0.646 |
+| LightGBM, 40 features | 15 | fresh 0.687 | 0.647 |
 | LightGBM without the 2 window features | 16 | 0.688 | 0.654 |
 | Ensemble: logistic regression + LightGBM | 16 | fresh 0.696 | 0.674 |
 | Ensemble + 17 new behavioural features | 16 | fresh 0.703 | 0.671 |
