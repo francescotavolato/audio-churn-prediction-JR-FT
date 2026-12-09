@@ -227,3 +227,7 @@ data/
 submissions/*.csv
 kaggle.json
 .env
+
+# macOS files and local model outputs
+.DS_Store
+Potential models/*.csv
